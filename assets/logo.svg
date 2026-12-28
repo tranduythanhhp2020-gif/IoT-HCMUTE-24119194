@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="61" height="72" viewBox="0 0 112 132">
+<circle cx="56" cy="51" r="49" fill="white" stroke="#006cb7"/>
+<path fill="#006cb7" d="M22 19H33A39 39 0 1 0 79 19H90A46 46 0 1 1 22 19"/>
+<path fill="#f52026" d="M54 25Q41 21 54 8L53 16Q61 9 56 2Q72 17 60 25L57 13Z"/>
+<path d="M56 34Q43 23 30 33L39 55Q49 53 56 59Q63 53 73 55L82 33Q69 23 56 34" fill="white" stroke="#ee1420"/>
+<circle cx="56" cy="39" r="8" stroke="#006cb7" stroke-width="5" fill="none"/>
+<path stroke="#006cb7" stroke-width="3" d="M56 20V54M42 39H46M66 39H70M46 29L66 49M46 49L66 29"/>
+<g fill="#ed1822" stroke="#ed1822" stroke-linecap="round" stroke-width="3">
+<g transform=""><path d="M18 45L29 40M17 50L31 44M17 55L33 48M18 60L35 52M19 65L36 56"/><path d="M21 67L39 60Q52 55 49 71L43 87L32 82Q36 72 21 67"/></g><g transform="translate(112 0) scale(-1 1)"><path d="M18 45L29 40M17 50L31 44M17 55L33 48M18 60L35 52M19 65L36 56"/><path d="M21 67L39 60Q52 55 49 71L43 87L32 82Q36 72 21 67"/></g></g>
+<text x="3" y="128" font-family="Arial" font-size="22" font-weight="bold" fill="#006cb7">HCM-UTE</text></svg>

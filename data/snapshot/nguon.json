@@ -1,0 +1,118 @@
+{
+  "from_vn": "2026-10-21 09:00:00",
+  "to_vn": "2026-12-20 08:00:00",
+  "requested": [
+    [
+      10.7769,
+      106.7009
+    ],
+    [
+      10.8494,
+      106.7537
+    ],
+    [
+      10.6874,
+      106.5936
+    ]
+  ],
+  "source": "Open-Meteo weather & air quality (CAMS), CC BY 4.0",
+  "data_timezone": "Asia/Ho_Chi_Minh",
+  "factor": 0.0008729025348089967,
+  "weather": {
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=10.7769,10.8494,10.6874&longitude=106.7009,106.7537,106.5936&past_days=60&forecast_days=1&timezone=Asia%2FHo_Chi_Minh&timeformat=unixtime&hourly=temperature_2m,relative_humidity_2m",
+    "retrieved_vn": "2026-12-20 08:54:31",
+    "sites": [
+      {
+        "latitude": 10.790861,
+        "longitude": 106.71088,
+        "generationtime_ms": 0.1062154769897461,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 12.0,
+        "hourly_units": {
+          "time": "unixtime",
+          "temperature_2m": "°C",
+          "relative_humidity_2m": "%"
+        }
+      },
+      {
+        "latitude": 10.86116,
+        "longitude": 106.72567,
+        "generationtime_ms": 0.07128715515136719,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 8.0,
+        "location_id": 1,
+        "hourly_units": {
+          "time": "unixtime",
+          "temperature_2m": "°C",
+          "relative_humidity_2m": "%"
+        }
+      },
+      {
+        "latitude": 10.650264,
+        "longitude": 106.60194,
+        "generationtime_ms": 242.3391342163086,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 5.0,
+        "location_id": 2,
+        "hourly_units": {
+          "time": "unixtime",
+          "temperature_2m": "°C",
+          "relative_humidity_2m": "%"
+        }
+      }
+    ]
+  },
+  "air": {
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=10.7769,10.8494,10.6874&longitude=106.7009,106.7537,106.5936&past_days=60&forecast_days=1&timezone=Asia%2FHo_Chi_Minh&timeformat=unixtime&hourly=carbon_monoxide",
+    "retrieved_vn": "2026-12-20 08:54:32",
+    "sites": [
+      {
+        "latitude": 10.800003,
+        "longitude": 106.70001,
+        "generationtime_ms": 0.13780593872070312,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 12.0,
+        "hourly_units": {
+          "time": "unixtime",
+          "carbon_monoxide": "μg/m³"
+        }
+      },
+      {
+        "latitude": 10.800003,
+        "longitude": 106.80002,
+        "generationtime_ms": 0.19860267639160156,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 8.0,
+        "location_id": 1,
+        "hourly_units": {
+          "time": "unixtime",
+          "carbon_monoxide": "μg/m³"
+        }
+      },
+      {
+        "latitude": 10.700005,
+        "longitude": 106.600006,
+        "generationtime_ms": 0.1239776611328125,
+        "utc_offset_seconds": 25200,
+        "timezone": "Asia/Ho_Chi_Minh",
+        "timezone_abbreviation": "GMT+7",
+        "elevation": 5.0,
+        "location_id": 2,
+        "hourly_units": {
+          "time": "unixtime",
+          "carbon_monoxide": "μg/m³"
+        }
+      }
+    ]
+  }
+}
