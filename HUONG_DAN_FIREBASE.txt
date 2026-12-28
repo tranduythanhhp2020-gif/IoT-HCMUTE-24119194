@@ -1,0 +1,34 @@
+HCM-UTE IoT V5 · Firebase Realtime Database
+
+Python lấy mẫu → Firebase Authentication → Realtime Database → Firebase Console
+MATLAB đọc dữ liệu đồng bộ từ tệp cục bộ như trong hướng dẫn BAT_DAU.txt.
+
+1. TẠO PROJECT RIÊNG CHO ĐỒ ÁN
+• Mở https://console.firebase.google.com/ và tạo project.
+• Vào Build → Realtime Database → Create Database. Chọn vùng phù hợp, chẳng hạn Singapore nếu có. Chọn Locked mode. Sao chép URL hiển thị trong tab Data. URL phải bắt đầu bằng https:// và dùng đúng tên database của bạn.
+• Vào Build → Authentication → Sign-in method. Bật Email/Password.
+• Vào Authentication → Users → Add user. Tạo tài khoản riêng cho ứng dụng và sao chép UID. Dùng lại đúng email và mật khẩu này khi khởi chạy.
+• Mở firebase.rules.json, thay cả hai chỗ THAY_UID bằng UID vừa sao chép. Dán nội dung đã chỉnh vào Realtime Database → Rules và bấm Publish. Bộ quy tắc này dành cho database riêng của đồ án. Nếu database đã có quy tắc của ứng dụng khác, chỉ ghép nhánh hcmute_iot vào quy tắc hiện tại.
+• Lấy Web API Key tại Project settings → General. Nếu chưa thấy, đăng ký một Web App trong project và dùng apiKey trong firebaseConfig.
+
+2. CẤU HÌNH VÀ CHẠY TRÊN WINDOWS
+• Giải nén cả ZIP vào thư mục mới. Tạo bản sao firebase.example.json với tên firebase.local.json ngay cạnh main.py.
+• Điền database_url, web_api_key và email. Ba giá trị thuộc cùng Firebase project. Giữ nguyên dấu ngoặc và dấu nháy của JSON. Nhập mật khẩu sau khi mở CHAY_FIREBASE.cmd. Khi gõ mật khẩu, terminal sẽ không hiện ký tự.
+• Chạy CHAY_FIREBASE.cmd. Chọn Giả lập 1 giây để thấy kết quả nhanh hoặc giữ Open-Meteo để gửi dữ liệu ngoài trời khi API trả về.
+• Đọc dòng trạng thái Firebase ở chân cửa sổ. “Đã gửi” nghĩa là máy chủ phản hồi thành công. Mở tab Data trong Realtime Database để xác nhận thời gian và giá trị. Khi dùng CHAY.cmd, dashboard chạy ở chế độ cục bộ.
+
+3. CÂY DỮ LIỆU ĐỂ DEMO
+hcmute_iot/latest/sim/sites/1
+hcmute_iot/latest/sim/sites/2
+hcmute_iot/latest/sim/sites/3
+hcmute_iot/latest/open-meteo/sites/1
+hcmute_iot/latest/open-meteo/sites/2
+hcmute_iot/latest/open-meteo/sites/3
+
+Mỗi vị trí có time_vn, sample_unix, temp_C, humidity_pct và CO_ppm. uploaded_at_ms ghi giờ máy chủ nhận. Python kiểm tra gửi mỗi 5 giây, bỏ qua mẫu đã gửi và gửi lại mẫu mới nhất khi mạng hồi phục. Khi tạm dừng hoặc chọn Mẫu ngoại tuyến, ứng dụng ngừng lên lịch gửi. Lệnh đã gửi đi có thể hoàn tất. Firebase lưu ảnh chụp mới nhất theo nguồn, nhật ký dài hạn nằm trong data/logs. Dữ liệu Open-Meteo là dữ liệu mô hình ngoài trời theo giờ.
+
+4. KIỂM TRA LỖI
+• Đăng nhập lỗi 400 hoặc 403. Kiểm tra Email/Password đã bật, thông tin tài khoản và API Key đúng project. Nếu API Key được giới hạn dịch vụ, kiểm tra quyền dùng Identity Toolkit API.
+• Ghi lỗi 401 hoặc 403. Kiểm tra đúng database URL, Rules đã Publish và UID trùng chính xác.
+• Khi chia sẻ hoặc nộp bài, dùng ZIP gốc hoặc bỏ firebase.local.json khỏi bản gửi. Chụp tab Data với ba vị trí để minh chứng. Giữ mật khẩu trong tài khoản riêng của bạn.
+

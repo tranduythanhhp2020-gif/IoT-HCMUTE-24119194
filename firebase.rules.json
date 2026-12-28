@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hcmute_iot": {
+      "latest": {
+        "$source": {
+          ".read": "auth != null && auth.uid === 'THAY_UID'",
+          ".write": "auth != null && auth.uid === 'THAY_UID' && ($source === 'open-meteo' || $source === 'sim')"
+        }
+      }
+    }
+  }
+}

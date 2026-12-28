@@ -1,0 +1,1156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>Dashboard</class>
+  <widget class="QMainWindow" name="Dashboard">
+    <property name="windowTitle">
+      <string>HCM-UTE  ·  Giám sát môi trường IoT  ·  24119194</string>
+    </property>
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1440</width>
+        <height>810</height>
+      </rect>
+    </property>
+    <property name="styleSheet">
+      <string>
+QWidget {color:#102d51;font: 14px "Segoe UI";} QMainWindow {background:#dceeff;}
+QFrame#header,QFrame#nav,QFrame#footer,QFrame#controls,QFrame[objectName^="card"],QFrame[objectName^="chart"] {background:rgba(255,255,255,232);border-radius:15px;}
+QFrame[objectName^="unit"] {background:rgba(235,245,255,140);border:1px solid #cfdef1;border-radius:12px;}
+QPushButton,QComboBox,QDoubleSpinBox {border:1px solid #c8ddf2;border-radius:8px;background:#edf5ff;padding:5px 8px;font-weight:600;}
+QPushButton:hover {background:#c7e6ff;} QPushButton:checked,QPushButton#btnExport {background:#125899;color:white;border-color:#125899;}
+QLabel#lblTitle {font-size:21px;font-weight:800;} QLabel#lblClock,QLabel#lblName,QLabel[objectName^="lblDevice"],QLabel#lblControl,QLabel[objectName^="lblMetric"] {font-weight:700;font-size:16px;}
+QLabel[objectName^="lblForecast"] {font-weight:600;}
+QSlider {min-height:22px;} QSlider::groove:horizontal {height:8px;border-radius:4px;background:#c7d9e9;}
+QSlider::sub-page:horizontal {background:#1377d5;border-radius:4px;}
+QSlider::sub-page:horizontal:disabled {background:#84929e;}
+QSlider::handle:horizontal {background:white;border:3px solid #166bc5;width:14px;margin:-6px 0;border-radius:10px;}
+QSlider::handle:horizontal:disabled {border-color:#84929e;}
+</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QHBoxLayout" name="centralwidgetLayout" stretch="85,15">
+        <property name="leftMargin">
+          <number>10</number>
+        </property>
+        <property name="rightMargin">
+          <number>10</number>
+        </property>
+        <property name="topMargin">
+          <number>10</number>
+        </property>
+        <property name="bottomMargin">
+          <number>10</number>
+        </property>
+        <property name="spacing">
+          <number>4</number>
+        </property>
+        <item>
+          <widget class="QFrame" name="body">
+            <layout class="QVBoxLayout" name="bodyLayout" stretch="0,0,1,0">
+              <property name="leftMargin">
+                <number>0</number>
+              </property>
+              <property name="rightMargin">
+                <number>0</number>
+              </property>
+              <property name="topMargin">
+                <number>0</number>
+              </property>
+              <property name="bottomMargin">
+                <number>0</number>
+              </property>
+              <property name="spacing">
+                <number>4</number>
+              </property>
+              <item>
+                <widget class="QFrame" name="header">
+                  <layout class="QHBoxLayout" name="headerLayout" stretch="0,1,0">
+                    <property name="leftMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="spacing">
+                      <number>4</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="lblLogo">
+                        <property name="pixmap">
+                          <pixmap>assets/logo.svg</pixmap>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="heading">
+                        <layout class="QVBoxLayout" name="headingLayout">
+                          <property name="leftMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="spacing">
+                            <number>4</number>
+                          </property>
+                          <item>
+                            <widget class="QLabel" name="lblTitle">
+                              <property name="text">
+                                <string>GIÁM SÁT VÀ CẢNH BÁO MÔI TRƯỜNG IoT</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="lblFaculty">
+                              <property name="text">
+                                <string>Khoa Điện – Điện tử</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="lblClock">
+                        <property name="text">
+                          <string>14:27:36 · Thứ Sáu, 25/12/2026</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="nav">
+                  <layout class="QHBoxLayout" name="navLayout" stretch="0,0,0,1,0,0,0">
+                    <property name="leftMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="spacing">
+                      <number>4</number>
+                    </property>
+                    <item>
+                      <widget class="QPushButton" name="btnMonitor">
+                        <property name="text">
+                          <string>Giám sát</string>
+                        </property>
+                        <property name="checkable">
+                          <bool>true</bool>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnForecast">
+                        <property name="text">
+                          <string>Dự báo 24h</string>
+                        </property>
+                        <property name="checkable">
+                          <bool>true</bool>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnAnalysis">
+                        <property name="text">
+                          <string>Phân tích</string>
+                        </property>
+                        <property name="checkable">
+                          <bool>true</bool>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="lblOrigin">
+                        <property name="text">
+                          <string>Dữ liệu ngoài trời</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QComboBox" name="cboSite">
+                        <item>
+                          <property name="text">
+                            <string>Vị trí 1 · TP.HCM</string>
+                          </property>
+                        </item>
+                        <item>
+                          <property name="text">
+                            <string>Vị trí 2 · TP.HCM</string>
+                          </property>
+                        </item>
+                        <item>
+                          <property name="text">
+                            <string>Vị trí 3 · TP.HCM</string>
+                          </property>
+                        </item>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QComboBox" name="cboSource">
+                        <item>
+                          <property name="text">
+                            <string>Mẫu ngoại tuyến</string>
+                          </property>
+                        </item>
+                        <item>
+                          <property name="text">
+                            <string>Open-Meteo</string>
+                          </property>
+                        </item>
+                        <item>
+                          <property name="text"><string>Giả lập 1 giây</string></property>
+                        </item>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnTrain">
+                        <property name="text">
+                          <string>Học lại</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="middle">
+                  <layout class="QHBoxLayout" name="middleLayout" stretch="37,22,41">
+                    <property name="leftMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="spacing">
+                      <number>4</number>
+                    </property>
+                    <item>
+                      <widget class="QFrame" name="controls">
+                        <layout class="QVBoxLayout" name="controlsLayout" stretch="0,1,1,1">
+                          <property name="leftMargin">
+                            <number>6</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>6</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>6</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>6</number>
+                          </property>
+                          <property name="spacing">
+                            <number>4</number>
+                          </property>
+                          <item>
+                            <widget class="QFrame" name="mode">
+                              <layout class="QHBoxLayout" name="modeLayout" stretch="1,0,0">
+                                <property name="leftMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>0</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblControl">
+                                    <property name="text">
+                                      <string>Điều khiển mô phỏng</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnAuto">
+                                    <property name="text">
+                                      <string>AUTO</string>
+                                    </property>
+                                    <property name="checkable">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnManual">
+                                    <property name="text">
+                                      <string>MANUAL</string>
+                                    </property>
+                                    <property name="checkable">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="unitFan">
+                              <layout class="QHBoxLayout" name="unitFanLayout" stretch="34,66">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblIconFan">
+                                    <property name="pixmap">
+                                      <pixmap>assets/Fan.svg</pixmap>
+                                    </property>
+                                    <property name="alignment">
+                                      <set>Qt::AlignCenter</set>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QFrame" name="detailsFan">
+                                    <layout class="QVBoxLayout" name="detailsFanLayout">
+                                      <property name="leftMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="rightMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="topMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="bottomMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="spacing">
+                                        <number>4</number>
+                                      </property>
+                                      <item>
+                                        <widget class="QLabel" name="lblDeviceFan">
+                                          <property name="text">
+                                            <string>Quạt làm mát</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="buttonsFan">
+                                          <layout class="QHBoxLayout" name="buttonsFanLayout" stretch="1,1">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QPushButton" name="btnFanOn">
+                                                <property name="text">
+                                                  <string>BẬT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QPushButton" name="btnFanOff">
+                                                <property name="text">
+                                                  <string>TẮT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QLabel" name="lblCaptionFan">
+                                          <property name="text">
+                                            <string>Tốc độ quạt</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="barFan">
+                                          <layout class="QHBoxLayout" name="barFanLayout" stretch="1,0">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QSlider" name="sliderFan">
+                                                <property name="orientation">
+                                                  <enum>Qt::Horizontal</enum>
+                                                </property>
+                                                <property name="maximum">
+                                                  <number>100</number>
+                                                </property>
+                                                <property name="value">
+                                                  <number>60</number>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QLabel" name="lblLevelFan">
+                                                <property name="text">
+                                                  <string>60%</string>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="unitDry">
+                              <layout class="QHBoxLayout" name="unitDryLayout" stretch="34,66">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblIconDry">
+                                    <property name="pixmap">
+                                      <pixmap>assets/Dry.svg</pixmap>
+                                    </property>
+                                    <property name="alignment">
+                                      <set>Qt::AlignCenter</set>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QFrame" name="detailsDry">
+                                    <layout class="QVBoxLayout" name="detailsDryLayout">
+                                      <property name="leftMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="rightMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="topMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="bottomMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="spacing">
+                                        <number>4</number>
+                                      </property>
+                                      <item>
+                                        <widget class="QLabel" name="lblDeviceDry">
+                                          <property name="text">
+                                            <string>Máy hút ẩm</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="buttonsDry">
+                                          <layout class="QHBoxLayout" name="buttonsDryLayout" stretch="1,1">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QPushButton" name="btnDryOn">
+                                                <property name="text">
+                                                  <string>BẬT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QPushButton" name="btnDryOff">
+                                                <property name="text">
+                                                  <string>TẮT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QLabel" name="lblCaptionDry">
+                                          <property name="text">
+                                            <string>Công suất hút ẩm</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="barDry">
+                                          <layout class="QHBoxLayout" name="barDryLayout" stretch="1,0">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QSlider" name="sliderDry">
+                                                <property name="orientation">
+                                                  <enum>Qt::Horizontal</enum>
+                                                </property>
+                                                <property name="maximum">
+                                                  <number>100</number>
+                                                </property>
+                                                <property name="value">
+                                                  <number>50</number>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QLabel" name="lblLevelDry">
+                                                <property name="text">
+                                                  <string>50%</string>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="unitSiren">
+                              <layout class="QHBoxLayout" name="unitSirenLayout" stretch="34,66">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblIconSiren">
+                                    <property name="pixmap">
+                                      <pixmap>assets/Siren.svg</pixmap>
+                                    </property>
+                                    <property name="alignment">
+                                      <set>Qt::AlignCenter</set>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QFrame" name="detailsSiren">
+                                    <layout class="QVBoxLayout" name="detailsSirenLayout">
+                                      <property name="leftMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="rightMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="topMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="bottomMargin">
+                                        <number>0</number>
+                                      </property>
+                                      <property name="spacing">
+                                        <number>4</number>
+                                      </property>
+                                      <item>
+                                        <widget class="QLabel" name="lblDeviceSiren">
+                                          <property name="text">
+                                            <string>Còi cảnh báo khí</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="buttonsSiren">
+                                          <layout class="QHBoxLayout" name="buttonsSirenLayout" stretch="1,1">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QPushButton" name="btnSirenOn">
+                                                <property name="text">
+                                                  <string>BẬT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QPushButton" name="btnSirenOff">
+                                                <property name="text">
+                                                  <string>TẮT</string>
+                                                </property>
+                                                <property name="checkable">
+                                                  <bool>true</bool>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QLabel" name="lblCaptionSiren">
+                                          <property name="text">
+                                            <string>Âm lượng còi</string>
+                                          </property>
+                                        </widget>
+                                      </item>
+                                      <item>
+                                        <widget class="QFrame" name="barSiren">
+                                          <layout class="QHBoxLayout" name="barSirenLayout" stretch="1,0">
+                                            <property name="leftMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                              <number>0</number>
+                                            </property>
+                                            <property name="spacing">
+                                              <number>4</number>
+                                            </property>
+                                            <item>
+                                              <widget class="QSlider" name="sliderSiren">
+                                                <property name="orientation">
+                                                  <enum>Qt::Horizontal</enum>
+                                                </property>
+                                                <property name="maximum">
+                                                  <number>100</number>
+                                                </property>
+                                                <property name="value">
+                                                  <number>70</number>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                            <item>
+                                              <widget class="QLabel" name="lblLevelSiren">
+                                                <property name="text">
+                                                  <string>70%</string>
+                                                </property>
+                                              </widget>
+                                            </item>
+                                          </layout>
+                                        </widget>
+                                      </item>
+                                    </layout>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="numbers">
+                        <layout class="QVBoxLayout" name="numbersLayout" stretch="1,1,1">
+                          <property name="leftMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="spacing">
+                            <number>4</number>
+                          </property>
+                          <item>
+                            <widget class="QFrame" name="cardTemp">
+                              <layout class="QVBoxLayout" name="cardTempLayout">
+                                <property name="leftMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblMetricTemp">
+                                    <property name="text">
+                                      <string>Nhiệt độ</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblTemp">
+                                    <property name="text">
+                                      <string>—</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblStatusTemp">
+                                    <property name="text">
+                                      <string>Chờ dữ liệu</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblForecastTemp">
+                                    <property name="text">
+                                      <string>LSTM (+3h)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QDoubleSpinBox" name="limitTemp">
+                                    <property name="prefix">
+                                      <string>Ngưỡng  </string>
+                                    </property>
+                                    <property name="minimum">
+                                      <double>-50</double>
+                                    </property>
+                                    <property name="maximum">
+                                      <double>100</double>
+                                    </property>
+                                    <property name="value">
+                                      <double>35</double>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="cardHumidity">
+                              <layout class="QVBoxLayout" name="cardHumidityLayout">
+                                <property name="leftMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblMetricHumidity">
+                                    <property name="text">
+                                      <string>Độ ẩm</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblHumidity">
+                                    <property name="text">
+                                      <string>—</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblStatusHumidity">
+                                    <property name="text">
+                                      <string>Chờ dữ liệu</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblForecastHumidity">
+                                    <property name="text">
+                                      <string>LSTM (+3h)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QDoubleSpinBox" name="limitHumidity">
+                                    <property name="prefix">
+                                      <string>Ngưỡng  </string>
+                                    </property>
+                                    <property name="minimum">
+                                      <double>0</double>
+                                    </property>
+                                    <property name="maximum">
+                                      <double>100</double>
+                                    </property>
+                                    <property name="value">
+                                      <double>80</double>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="cardCO">
+                              <layout class="QVBoxLayout" name="cardCOLayout">
+                                <property name="leftMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>7</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblMetricCO">
+                                    <property name="text">
+                                      <string>CO</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblCO">
+                                    <property name="text">
+                                      <string>—</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblStatusCO">
+                                    <property name="text">
+                                      <string>Chờ dữ liệu</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblForecastCO">
+                                    <property name="text">
+                                      <string>LSTM (+3h)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QDoubleSpinBox" name="limitCO">
+                                    <property name="prefix">
+                                      <string>Ngưỡng  </string>
+                                    </property>
+                                    <property name="minimum">
+                                      <double>0</double>
+                                    </property>
+                                    <property name="maximum">
+                                      <double>500</double>
+                                    </property>
+                                    <property name="value">
+                                      <double>9</double>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QFrame" name="plots">
+                        <layout class="QVBoxLayout" name="plotsLayout" stretch="1,1,1">
+                          <property name="leftMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="rightMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="topMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="bottomMargin">
+                            <number>0</number>
+                          </property>
+                          <property name="spacing">
+                            <number>4</number>
+                          </property>
+                          <item>
+                            <widget class="QFrame" name="chartTemp">
+                              <layout class="QVBoxLayout" name="chartTempLayout">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="PlotWidget" name="plotTemp" />
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="chartHumidity">
+                              <layout class="QVBoxLayout" name="chartHumidityLayout">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="PlotWidget" name="plotHumidity" />
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QFrame" name="chartCO">
+                              <layout class="QVBoxLayout" name="chartCOLayout">
+                                <property name="leftMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="rightMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="topMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="bottomMargin">
+                                  <number>6</number>
+                                </property>
+                                <property name="spacing">
+                                  <number>4</number>
+                                </property>
+                                <item>
+                                  <widget class="PlotWidget" name="plotCO" />
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <widget class="QFrame" name="footer">
+                  <layout class="QHBoxLayout" name="footerLayout" stretch="0,1,0,0,0">
+                    <property name="leftMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>6</number>
+                    </property>
+                    <property name="spacing">
+                      <number>4</number>
+                    </property>
+                    <item>
+                      <widget class="QLabel" name="lblName">
+                        <property name="text">
+                          <string>Trần Duy Thanh  |  MSSV 24119194</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="lblInfo" />
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnData">
+                        <property name="text">
+                          <string>Mở dữ liệu</string>
+                        </property>
+                        <property name="toolTip">
+                          <string>Mở thư mục data chứa nhật ký, kết quả và dữ liệu mẫu</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnPause">
+                        <property name="text">
+                          <string>Tạm dừng</string>
+                        </property>
+                        <property name="checkable">
+                          <bool>true</bool>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="btnExport">
+                        <property name="text">
+                          <string>Xuất CSV</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QWidget" name="sky" />
+        </item>
+      </layout>
+    </widget>
+    <widget class="QStatusBar" name="firebaseStatusBar" />
+  </widget>
+  <customwidgets>
+    <customwidget>
+      <class>PlotWidget</class>
+      <extends>QWidget</extends>
+      <header>pyqtgraph</header>
+    </customwidget>
+  </customwidgets>
+</ui>

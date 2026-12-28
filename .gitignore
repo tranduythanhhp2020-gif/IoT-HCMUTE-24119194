@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/logs/
+data/results/
+data/*.lock
+
+firebase.local.json
